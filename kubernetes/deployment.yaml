@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: cloud-platform-app
+  labels:
+    app: cloud-platform
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: cloud-platform
+
+  template:
+    metadata:
+      labels:
+        app: cloud-platform
+
+    spec:
+      containers:
+        - name: cloud-platform-container
+          image: nginx:latest
+          ports:
+            - containerPort: 80
