@@ -154,3 +154,29 @@ The alert evaluates CPU usage and identifies workloads exceeding the configured 
 | Prometheus Target Health | Verified / Pending Verification |
 | High CPU Usage Alert Rule | Configured |
 | Email Notifications | Not Configured |
+
+
+### PostgreSQL Backup and Restore Verification
+
+**Status: Successfully Tested**
+
+A PostgreSQL logical backup and restore test was performed using `pg_dump` and `psql`.
+
+**Test Procedure:**
+1. Created an isolated `backup_test` table in the `appdb` database.
+2. Inserted two sample records.
+3. Generated a database backup using `pg_dump`.
+4. Copied the backup file to the local evidence directory.
+5. Created a separate `restore_test` database.
+6. Restored the backup using `psql`.
+7. Verified that both sample records were successfully restored.
+
+**Result:** PASS
+
+Both sample records were present in the restored database.
+
+**Evidence:** `evidence/06-monitoring/appdb-backup.sql`
+
+**Note:** This verifies a manual logical backup and restore demonstration. Automated backups, retention policies, and production disaster recovery are not yet implemented.
+
+
