@@ -1,107 +1,203 @@
-# Change Request Addendum
-## Second Dedicated Stack – Multi-Cloud and Regional Failover
+Change Request Addendum
 
-**Project:** Cloud-Agnostic, Automated, Zero-Downtime Deployment Platform
+Second Dedicated Stack – Multi-Cloud and Regional Failover
 
-**Change Type:** Infrastructure Expansion
+Project: Cloud-Agnostic, Automated, Zero-Downtime Deployment Platform
+Change Type: Infrastructure Expansion
+Implementation Status: Proposed – Not Implemented
 
-**Implementation Status:** Proposed – Not Implemented
+1. Change Request
 
-### 1. Change Request
+The objective of this change is to introduce a second dedicated tenant stack on a different cloud provider, with regional disaster recovery support.
 
-The platform is required to support a second dedicated tenant environment on a different cloud provider.
+The proposed deployment will use US-West as the primary region and US-East as the standby disaster recovery region.
 
-The new environment will be deployed in the US-West region with US-East configured as a disaster recovery and failover region.
+Architecture Assumption: AWS is considered the reference primary cloud provider for this change request. The current project demonstration runs locally on Minikube; AWS deployment has not been implemented.
 
-### 2. Proposed Architecture
+2. Proposed Architecture
 
-The proposed architecture includes:
+Component
 
-- Primary Environment: US-West.
-- Disaster Recovery Environment: US-East.
-- Cloud Provider: A second cloud provider, separate from the primary AWS architecture.
-- Kubernetes-based application deployment.
-- Dedicated tenant infrastructure.
-- Centralized deployment automation.
-- Regional monitoring and alerting.
+Proposed Configuration
 
-### 3. Infrastructure and Deployment
+Deployment Model
 
-The existing infrastructure design will be extended using reusable Terraform modules.
+Dedicated Tenant Stack
 
-A reviewed configuration change will trigger the creation of the second dedicated environment.
+Cloud Provider
 
-The deployment workflow will include:
+Second cloud provider, separate from AWS
 
-1. Validate infrastructure configuration.
-2. Provision the US-West environment.
-3. Configure Kubernetes resources.
-4. Deploy the approved application image.
-5. Run health checks.
-6. Configure US-East disaster recovery.
-7. Validate failover readiness.
+Primary Region
 
-### 4. Disaster Recovery Strategy
+US-West
 
-US-West will operate as the primary region.
+Disaster Recovery Region
 
-US-East will act as the disaster recovery region.
+US-East
 
-The proposed failover process includes:
+Orchestration
 
-- Continuous health monitoring.
-- Database backup and replication strategy.
-- Regional recovery procedures.
-- DNS or traffic routing updates.
-- Application health validation after failover.
+Kubernetes
 
-The recovery point objective (RPO) and recovery time objective (RTO) must be finalized based on business requirements.
+Infrastructure Automation
 
-### 5. Data Residency and Security
+Terraform
 
-This change applies to US tenants only.
+Deployment Model
+
+Active-Passive
+
+Monitoring
+
+Prometheus and Grafana
+
+US-West will serve application traffic during normal operation. US-East will maintain the standby environment for disaster recovery.
+
+3. Infrastructure and Deployment
+
+Reusable Terraform modules will be used to provision the infrastructure.
+
+The proposed workflow includes:
+
+Validate Terraform configuration.
+
+Provision the US-West infrastructure.
+
+Configure Kubernetes resources.
+
+Deploy the approved container image.
+
+Configure database and application services.
+
+Prepare the US-East standby environment.
+
+Configure monitoring and health checks.
+
+Validate disaster recovery readiness.
+
+4. Disaster Recovery and Failover
+
+The proposed architecture follows an active-passive disaster recovery strategy.
+
+Primary Region – US-West
+
+Handles normal application traffic.
+
+Runs the dedicated tenant application.
+
+Maintains primary database services.
+
+Standby Region – US-East
+
+Maintains standby application infrastructure.
+
+Receives database backups or replication data.
+
+Remains ready for disaster recovery activation.
+
+Proposed Failover Process:
+
+Monitor primary region health.
+
+Detect regional service failure.
+
+Initiate recovery procedures.
+
+Promote or restore the standby database.
+
+Activate application services in US-East.
+
+Update DNS or traffic routing.
+
+Verify application health and availability.
+
+RPO (Recovery Point Objective) and RTO (Recovery Time Objective) will be finalized according to business requirements and database replication capabilities.
+
+Failback to US-West will require data consistency validation and an approved recovery procedure.
+
+5. Data Residency and Security
+
+This change applies to US-based tenants.
+
+US tenant application data will remain within approved US regions.
+
+Database backups and logs will follow regional data residency requirements.
 
 European tenant data must remain within approved EU regions.
 
-The US deployment must maintain regional separation for application data, databases, backups, and logs.
+Secrets and access permissions will be managed independently.
 
-Secrets and access permissions will be managed independently for each environment.
+Encryption will be applied to data in transit and at rest.
 
-### 6. Rollout and Validation
+6. Rollout and Validation
 
-The rollout will follow these steps:
+The proposed rollout sequence is:
 
-1. Validate the second cloud provider configuration.
-2. Deploy the dedicated US-West environment.
-3. Run application and infrastructure health checks.
-4. Validate database backup and recovery.
-5. Test US-East failover procedures.
-6. Monitor the environment before production acceptance.
+Validate the second cloud provider configuration.
 
-### 7. Risks and Mitigation
+Provision the US-West dedicated environment.
 
-| Risk | Mitigation |
-|---|---|
-| Regional outage | US-East disaster recovery |
-| Cloud provider dependency | Separate provider-specific infrastructure modules |
-| Data inconsistency | Database replication and recovery validation |
-| Deployment failure | Health checks and rollback |
-| Security misconfiguration | IAM policies and secret management |
+Deploy and verify the application.
 
-### 8. Acceptance Criteria
+Configure the US-East standby environment.
+
+Validate database recovery procedures.
+
+Perform a controlled failover test.
+
+Verify application availability after failover.
+
+Document recovery and failback procedures.
+
+7. Risks and Mitigation
+
+Risk
+
+Mitigation
+
+Regional outage
+
+US-East disaster recovery environment
+
+Cloud provider dependency
+
+Provider-specific Terraform modules
+
+Data inconsistency
+
+Database replication and recovery validation
+
+Deployment failure
+
+Health checks and rollback procedures
+
+Security misconfiguration
+
+IAM policies, encryption, and secret management
+
+8. Acceptance Criteria
 
 The change will be considered complete when:
 
-- The second dedicated environment is deployed on a different cloud provider.
-- US-West application deployment is successful.
-- US-East disaster recovery is configured.
-- Failover testing is successful.
-- Security and access controls are validated.
-- EU tenant data remains within EU regions.
-- Deployment and recovery documentation is available.
+A second dedicated stack is deployed on a different cloud provider.
 
-### 9. Implementation Status
+US-West application deployment is successful.
 
-This addendum describes the proposed architecture and implementation plan.
+US-East standby infrastructure is configured.
 
-The second cloud environment, US-West deployment, US-East failover, and cross-cloud disaster recovery have not been implemented or tested as part of the current demonstration.
+Database recovery is validated.
+
+Regional failover testing is successful.
+
+Security and access controls are verified.
+
+EU tenant data remains within approved EU regions.
+
+Deployment and disaster recovery documentation is available.
+
+9. Implementation Status
+
+This document describes a proposed infrastructure expansion.
+
+The second cloud provider deployment, US-West application stack, US-East standby environment, cross-cloud integration, and regional failover have not been implemented or tested in the current demonstration.
