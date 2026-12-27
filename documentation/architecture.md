@@ -189,3 +189,54 @@ PostgreSQL Backup and Restore Verification
 - Verification: Both sample records successfully restored.
 - Result: PASS
 Note: This is a manual logical backup and restore demonstration. Automated backups and production disaster recovery are not implemented.
+
+
+## Kubernetes Reliability and Graceful Shutdown
+
+### Health Probes
+
+The API Deployment uses Kubernetes health probes to monitor application health.
+
+| Probe | Endpoint | Purpose | Status |
+|---|---|---|---|
+| Liveness Probe | /healthz | Detects unhealthy containers | Configured |
+| Readiness Probe | /readyz | Checks application readiness | Configured |
+| Startup Probe | Not configured | Initial application startup validation | Pending |
+
+The API readiness endpoint was manually tested and returned a successful response.
+
+### Pod Disruption Budget
+
+A Pod Disruption Budget was configured for the API Deployment.
+
+| Configuration | Value |
+|---|---|
+| Name | cloud-platform-api-pdb |
+| Minimum Available | 1 |
+| Allowed Disruptions | 1 |
+| Status | Created and Verified |
+
+This configuration helps maintain API availability during voluntary disruptions.
+
+### Graceful Shutdown
+
+The frontend Deployment includes the following termination settings:
+
+- `terminationGracePeriodSeconds: 30`
+- `preStop` lifecycle hook with a 5-second delay.
+
+The updated Deployment was successfully applied and rolled out. Both frontend replicas were verified as Running.
+
+**Limitation:** Full in-flight request draining and zero-downtime behavior have not yet been independently load-tested.
+
+### Implementation Status
+
+| Feature | Status |
+|---|---|
+| API Liveness Probe | Configured |
+| API Readiness Probe | Verified |
+| API Pod Disruption Budget | Created |
+| Frontend Graceful Shutdown | Configured |
+| Frontend Rolling Deployment | Verified |
+| Full Zero-Downtime Load Validation | Not Tested |
+| Worker Graceful Shutdown | Pending Verification |
