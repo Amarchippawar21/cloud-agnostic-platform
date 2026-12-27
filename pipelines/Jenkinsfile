@@ -4,6 +4,8 @@ pipeline {
     environment {
         IMAGE_NAME = "cloud-platform"
         DOCKER_TAG = "v2"
+        MINIKUBE_HOME = "/home/amar/.minikube"
+        PATH = "/usr/local/bin:/usr/bin:/bin"
     }
 
     stages {
@@ -52,4 +54,3 @@ pipeline {
         }
     }
 }
-
