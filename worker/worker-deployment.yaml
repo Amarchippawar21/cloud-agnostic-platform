@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-platform-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloud-platform-worker
+  template:
+    metadata:
+      labels:
+        app: cloud-platform-worker
+    spec:
+      terminationGracePeriodSeconds: 70
+      containers:
+        - name: worker
+          image: cloud-platform-worker:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: REDIS_HOST
+              value: redis

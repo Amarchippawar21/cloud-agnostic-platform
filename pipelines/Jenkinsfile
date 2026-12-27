@@ -16,41 +16,59 @@ pipeline {
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Build All Docker Images') {
             steps {
                 script {
                     docker.build("${IMAGE_NAME}:${DOCKER_TAG}")
+                    docker.build("cloud-platform-api:v1", "-f api/Dockerfile api")
+                    docker.build("cloud-platform-worker:v1", "-f worker/Dockerfile worker")
                 }
             }
         }
 
-        stage('Load Image into Minikube') {
+        stage('Load Images into Minikube') {
             steps {
                 sh 'minikube image load cloud-platform:v2'
+                sh 'minikube image load cloud-platform-api:v1'
+                sh 'minikube image load cloud-platform-worker:v1'
             }
         }
 
-        stage('Deploy to Kubernetes') {
+        stage('Deploy Database Services') {
+            steps {
+                sh 'kubectl apply -f kubernetes/data-services.yaml'
+                sh 'kubectl rollout status statefulset/postgres --timeout=180s'
+                sh 'kubectl rollout status statefulset/redis --timeout=180s'
+            }
+        }
+
+        stage('Deploy Applications') {
             steps {
                 sh 'kubectl apply -f kubernetes/deployment.yaml'
                 sh 'kubectl apply -f kubernetes/service.yaml'
+                sh 'kubectl apply -f api/api-deployment.yaml'
+                sh 'kubectl apply -f api/api-service.yaml'
+                sh 'kubectl apply -f worker/worker-deployment.yaml'
             }
         }
 
-        stage('Verify Deployment') {
+        stage('Verify All Deployments') {
             steps {
-                sh 'kubectl rollout status deployment/cloud-platform-app'
+                sh 'kubectl rollout status deployment/cloud-platform-app --timeout=180s'
+                sh 'kubectl rollout status deployment/cloud-platform-api --timeout=180s'
+                sh 'kubectl rollout status deployment/cloud-platform-worker --timeout=180s'
+                sh 'kubectl get pods,services'
             }
         }
     }
 
     post {
         success {
-            echo 'Deployment Successful!'
+            echo 'All application deployments completed successfully!'
         }
 
         failure {
-            echo 'Deployment Failed!'
+            echo 'Pipeline failed. Check the stage logs.'
         }
     }
 }
