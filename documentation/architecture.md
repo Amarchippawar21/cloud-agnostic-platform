@@ -180,3 +180,12 @@ Both sample records were present in the restored database.
 **Note:** This verifies a manual logical backup and restore demonstration. Automated backups, retention policies, and production disaster recovery are not yet implemented.
 
 
+PostgreSQL Backup and Restore Verification
+- Status: Successfully Tested
+- Backup Tool: pg_dump
+- Restore Tool: psql
+- Backup File: evidence/06-monitoring/appdb-backup.sql
+- Restore Database: restore_test
+- Verification: Both sample records successfully restored.
+- Result: PASS
+Note: This is a manual logical backup and restore demonstration. Automated backups and production disaster recovery are not implemented.
