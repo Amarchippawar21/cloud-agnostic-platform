@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -36,7 +37,7 @@ pipeline {
 
         stage('Deploy Database Services') {
             steps {
-                sh 'kubectl apply -f kubernetes/data-services.yaml'
+                echo 'PostgreSQL and Redis already deployed'
                 sh 'kubectl rollout status statefulset/postgres --timeout=180s'
                 sh 'kubectl rollout status statefulset/redis --timeout=180s'
             }
@@ -46,8 +47,6 @@ pipeline {
             steps {
                 sh 'kubectl apply -f kubernetes/deployment.yaml'
                 sh 'kubectl apply -f kubernetes/service.yaml'
-                sh 'kubectl apply -f api/api-deployment.yaml'
-                sh 'kubectl apply -f api/api-service.yaml'
                 sh 'kubectl apply -f worker/worker-deployment.yaml'
             }
         }
