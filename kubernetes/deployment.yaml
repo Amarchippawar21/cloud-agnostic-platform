@@ -19,6 +19,8 @@ spec:
         app: cloud-platform
 
     spec:
+      terminationGracePeriodSeconds: 30
+
       containers:
         - name: cloud-platform-container
           image: cloud-platform:v2
@@ -27,6 +29,11 @@ spec:
           ports:
             - containerPort: 80
 
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "sleep 5"]
+
           resources:
             requests:
               cpu: "100m"
@@ -34,3 +41,4 @@ spec:
             limits:
               cpu: "500m"
               memory: "256Mi"
+
