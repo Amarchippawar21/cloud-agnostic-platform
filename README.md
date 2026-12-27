@@ -141,3 +141,46 @@ GitHub: https://github.com/Amarchippawar21
 ## Project Status
 
 Core CI/CD pipeline and Kubernetes deployment successfully implemented and tested.
+
+## API Horizontal Pod Autoscaling (HPA)
+
+Implemented Kubernetes Horizontal Pod Autoscaling (HPA) for the Cloud Platform API to automatically adjust the number of API replicas based on CPU utilization.
+
+### HPA Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Deployment | cloud-platform-api |
+| Minimum Replicas | 2 |
+| Maximum Replicas | 5 |
+| CPU Utilization Target | 50% |
+| Scaling Metric | CPU Utilization |
+
+### Load Testing Results
+
+Load testing was performed using Locust with 150 concurrent users.
+
+| Metric | Observed Result |
+|---|---:|
+| Concurrent Users | 150 |
+| Total Requests | 940 |
+| Failed Requests | 0 |
+| Requests Per Second | 60.5 |
+| Average Response Time | 30.66 ms |
+| 95th Percentile | 64 ms |
+| 99th Percentile | 82 ms |
+
+### Autoscaling Verification
+
+- API CPU utilization reached approximately 128% during load testing.
+- Kubernetes HPA automatically increased API replicas from 2 to 5.
+- After reducing the load, CPU utilization decreased to 41% and subsequently 2%.
+- Scale-down stabilization was observed in HPA status.
+
+### Evidence
+
+Screenshots are available in the `evidence` directory:
+
+- `api-hpa-scale-up-128-percent.png`
+- `api-hpa-load-reduced-41-percent.png`
+- `api-load-test-150-users.png`
