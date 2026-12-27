@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: cloud-platform-container
-          image: cloud-platform:latest
+          image: cloud-platform:v2
           imagePullPolicy: Never
 
           ports:

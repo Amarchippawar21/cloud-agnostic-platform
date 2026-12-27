@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         IMAGE_NAME = "cloud-platform"
-        DOCKER_TAG = "latest"
+        DOCKER_TAG = "v2"
     }
 
     stages {
@@ -19,6 +19,12 @@ pipeline {
                 script {
                     docker.build("${IMAGE_NAME}:${DOCKER_TAG}")
                 }
+            }
+        }
+
+        stage('Load Image into Minikube') {
+            steps {
+                sh 'minikube image load cloud-platform:v2'
             }
         }
 
@@ -46,3 +52,4 @@ pipeline {
         }
     }
 }
+
